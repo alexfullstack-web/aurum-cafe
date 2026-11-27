@@ -1,6 +1,6 @@
 .header {
   position: fixed;
-  inset: 0 0 auto;
+  inset: var(--banner-h) 0 auto; /* logo abaixo do aviso demonstrativo */
   z-index: 50;
   height: var(--header-h);
 }
@@ -149,12 +149,12 @@
 
   .header__nav {
     position: fixed;
-    top: 0;
+    top: var(--banner-h);
     right: 0;
     z-index: 2;
     width: min(360px, 86vw);
-    height: 100dvh;
-    padding: calc(var(--header-h) + 2rem) 2rem 2rem;
+    height: calc(100dvh - var(--banner-h));
+    padding: calc(var(--header-h) + 1.5rem) 2rem 2rem;
     background: linear-gradient(180deg, var(--espresso-700), var(--espresso-900));
     border-left: 1px solid var(--accent-line);
     transform: translateX(100%);

@@ -45,3 +45,10 @@ npm run preview   # testa o build
 ## Acessibilidade e desempenho
 
 `prefers-reduced-motion` desliga as animações e mostra a xícara já servida. O site também tem navegação por teclado, foco preso no modal e no carrinho, link "pular para o conteúdo", `aria-*`, fontes locais (Fraunces + Jost), lazy loading e menos elementos animados no celular.
+
+## Aviso "Projeto demonstrativo"
+
+Um banner fixo no topo, acima do menu (`src/components/demo/`), avisa que a cafeteria é fictícia e que o site é uma demonstração da Alex Sousa Tech. O botão **Saiba mais** abre um modal explicativo.
+- A altura do banner fica em `--banner-h` (`variables.css`), e o menu, a Hero e a rolagem por âncoras já descontam esse espaço.
+- No celular aparece um texto curto. O texto completo fica no modal.
+- O banner fica fora do `<main>`, então permanece visível em toda a navegação, inclusive em páginas que forem adicionadas depois.

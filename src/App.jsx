@@ -12,6 +12,7 @@ import Testimonials from './components/sections/Testimonials';
 import Contact from './components/sections/Contact';
 import CartDrawer from './components/cart/CartDrawer';
 import Toast from './components/ui/Toast';
+import DemoBanner from './components/demo/DemoBanner';
 import { ToastProvider } from './context/ToastContext';
 import { CartProvider } from './context/CartContext';
 
@@ -27,6 +28,7 @@ export default function App() {
           Pular para o conteúdo
         </a>
         <AnimatedBackground />
+        <DemoBanner ready={!loading} />
         <Header />
         <main id="conteudo">
           <Hero ready={!loading} />

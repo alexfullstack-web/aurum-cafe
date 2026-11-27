@@ -4,7 +4,7 @@
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding-top: calc(var(--header-h) + 2rem);
+  padding-top: calc(var(--banner-h) + var(--header-h) + 2rem);
   padding-bottom: 5rem;
   overflow: hidden;
 }
@@ -313,7 +313,7 @@
 /* Celular */
 @media (max-width: 560px) {
   .hero {
-    padding-top: calc(var(--header-h) + 1.4rem);
+    padding-top: calc(var(--banner-h) + var(--header-h) + 1.4rem);
   }
   .hero__eyebrow {
     font-size: 0.66rem;

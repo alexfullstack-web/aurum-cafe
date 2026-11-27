@@ -7,7 +7,7 @@
 
 .features__intro {
   position: sticky;
-  top: calc(var(--header-h) + 2rem);
+  top: calc(var(--banner-h) + var(--header-h) + 2rem);
 }
 
 .features__intro .section-title {

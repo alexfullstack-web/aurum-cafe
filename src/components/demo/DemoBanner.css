@@ -1,0 +1,171 @@
+/* Aviso fixo "Projeto demonstrativo" — acima do menu, em toda a navegação */
+.demo-banner {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60; /* acima do menu (50), abaixo de carrinho, modais e loading */
+  height: var(--banner-h);
+  overflow: hidden;
+  color: var(--cream-100);
+  background:
+    linear-gradient(90deg, rgba(217, 149, 90, 0.16), transparent 30%, transparent 70%, rgba(217, 149, 90, 0.16)),
+    linear-gradient(180deg, #2c1a0f, #1f120a);
+  border-bottom: 1px solid var(--accent-line);
+  box-shadow: 0 6px 18px -12px rgba(0, 0, 0, 0.8);
+  transform: translateY(-100%);
+  transition: transform 0.8s var(--ease-out);
+}
+
+/* Entrada suave: o aviso desce depois do loading */
+.demo-banner.is-ready {
+  transform: none;
+}
+
+.demo-banner__inner {
+  height: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.7s ease 0.35s, transform 0.7s var(--ease-out) 0.35s;
+}
+
+.demo-banner.is-ready .demo-banner__inner {
+  opacity: 1;
+  transform: none;
+}
+
+.demo-banner__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--espresso-900);
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent));
+  box-shadow: 0 0 0 4px rgba(217, 149, 90, 0.14);
+}
+
+.demo-banner__title {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.demo-banner__sep {
+  flex-shrink: 0;
+  width: 1px;
+  height: 16px;
+  background: var(--accent-line);
+}
+
+.demo-banner__text {
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--cream-200);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-banner__text--short {
+  display: none;
+}
+
+.demo-banner__btn {
+  flex-shrink: 0;
+  margin-left: 0.2rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  background: rgba(217, 149, 90, 0.08);
+  transition: color var(--t-fast) ease, background-color var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+
+.demo-banner__btn:hover,
+.demo-banner__btn:focus-visible {
+  color: var(--espresso-900);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Brilho dourado discreto que atravessa o aviso de tempos em tempos */
+.demo-banner__shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 40%, rgba(240, 191, 134, 0.12) 50%, transparent 60%);
+  transform: translateX(-100%);
+  animation: demo-shine 9s ease-in-out 2.5s infinite;
+}
+
+@keyframes demo-shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  25%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Tablet: texto completo com reticências (o completo segue no modal e no "title") */
+@media (max-width: 1100px) {
+  .demo-banner__inner {
+    justify-content: flex-start;
+  }
+}
+
+/* Celular: versão curta em uma linha */
+@media (max-width: 700px) {
+  .demo-banner__inner {
+    gap: 0.5rem;
+  }
+  .demo-banner__title {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+  }
+  .demo-banner__text--full {
+    display: none;
+  }
+  .demo-banner__text--short {
+    display: block;
+    font-size: 0.72rem;
+  }
+  .demo-banner__btn {
+    margin-left: auto;
+    padding: 0.32rem 0.7rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .demo-banner__sep,
+  .demo-banner__text--short {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-banner,
+  .demo-banner__inner {
+    transform: none;
+    opacity: 1;
+  }
+  .demo-banner__shine {
+    display: none;
+  }
+}
