@@ -1,0 +1,273 @@
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(1.2rem, 3vw, 2rem);
+  align-items: stretch;
+}
+
+.contact__info {
+  display: grid;
+  gap: 1rem;
+}
+
+.contact__map {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(217, 149, 90, 0.16);
+  min-height: 260px;
+  background: var(--espresso-700);
+}
+
+.contact__map-label {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--cream-100);
+  background: rgba(17, 9, 5, 0.78);
+  border: 1px solid var(--accent-line);
+  backdrop-filter: blur(8px);
+}
+
+.contact__map-label svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.contact__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.contact-card {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1.3rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(217, 149, 90, 0.14);
+  background: rgba(26, 15, 9, 0.62);
+}
+
+.contact-card > svg {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--accent);
+}
+
+.contact-card > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-card h3 {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--cream-100);
+}
+
+.contact-card ul {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.contact-card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.contact-card li strong {
+  font-weight: 500;
+  color: var(--cream-200);
+  white-space: nowrap;
+}
+
+.contact-card__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--cream-200);
+  overflow-wrap: anywhere;
+  transition: color var(--t-fast) ease;
+}
+
+.contact-card__links a:hover {
+  color: var(--accent-soft);
+}
+
+.contact-card__links svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+/* Formulário */
+.contact__form-wrap {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--accent-line);
+  background:
+    radial-gradient(100% 70% at 100% 0%, rgba(217, 149, 90, 0.12), transparent 60%),
+    rgba(26, 15, 9, 0.78);
+  box-shadow: var(--shadow-card);
+}
+
+.contact__form {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3.5vw, 2.4rem);
+}
+
+.contact__form h3,
+.contact__success h3 {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--warm-white);
+}
+
+.contact__form-note {
+  margin-top: -0.6rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.contact__field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.contact__field label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--cream-200);
+}
+
+.contact__field input,
+.contact__field textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--cream-100);
+  background: rgba(17, 9, 5, 0.55);
+  border: 1px solid rgba(217, 149, 90, 0.2);
+  resize: vertical;
+  transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
+}
+
+.contact__field input::placeholder,
+.contact__field textarea::placeholder {
+  color: rgba(246, 236, 223, 0.35);
+}
+
+.contact__field input:focus,
+.contact__field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(217, 149, 90, 0.2);
+}
+
+.contact__field [aria-invalid='true'] {
+  border-color: #e0846d;
+}
+
+.contact__error {
+  font-size: 0.8rem;
+  color: #f2a48f;
+}
+
+.contact__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 0.4rem;
+  padding: 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--espresso-900);
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent) 55%, var(--caramel-400));
+  transition: transform var(--t-fast) ease, box-shadow var(--t) ease;
+}
+
+.contact__submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -14px rgba(217, 149, 90, 0.8);
+}
+
+.contact__submit:hover svg {
+  animation: send-fly 0.6s var(--ease-out);
+}
+
+.contact__success {
+  height: 100%;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 2rem;
+  text-align: center;
+  animation: success-in 0.6s var(--ease-out);
+}
+
+.contact__success > svg {
+  color: var(--accent);
+}
+
+.contact__success p {
+  max-width: 340px;
+  color: var(--text-muted);
+}
+
+.contact__again {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+@keyframes send-fly {
+  50% {
+    transform: translate(6px, -6px);
+    opacity: 0;
+  }
+  51% {
+    transform: translate(-6px, 6px);
+  }
+}
+
+@keyframes success-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (max-width: 960px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact__cards {
+    grid-template-columns: 1fr;
+  }
+}

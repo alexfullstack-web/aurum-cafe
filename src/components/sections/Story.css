@@ -1,0 +1,177 @@
+.story__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 7vw, 6rem);
+  align-items: center;
+}
+
+.story__media {
+  position: relative;
+  padding: 0 14% 14% 0;
+}
+
+.story__photo {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.story__photo .smart-image {
+  width: 100%;
+  height: 100%;
+}
+
+.story__photo--main {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 200px 200px var(--radius-lg) var(--radius-lg);
+}
+
+.story__photo--main::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(240, 191, 134, 0.4);
+  border-radius: 190px 190px calc(var(--radius-lg) - 8px) calc(var(--radius-lg) - 8px);
+  pointer-events: none;
+}
+
+.story__photo--small {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  aspect-ratio: 1;
+  border: 6px solid var(--espresso-800);
+}
+
+/* Selo circular girando */
+.story__stamp {
+  position: absolute;
+  top: 6%;
+  right: 0;
+  width: 128px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--espresso-900);
+  box-shadow: 0 20px 40px -18px rgba(217, 149, 90, 0.8);
+}
+
+.story__stamp svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: story-spin 24s linear infinite;
+}
+
+.story__stamp text {
+  font-family: var(--font-body);
+  font-size: 9.6px;
+  font-weight: 600;
+  letter-spacing: 2.1px;
+  fill: var(--espresso-900);
+}
+
+.story__stamp strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.story__content .section-title {
+  margin-bottom: 1.8rem;
+}
+
+.story__timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.story__timeline::before {
+  content: '';
+  position: absolute;
+  left: 2.1rem;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  width: 1px;
+  background: linear-gradient(var(--accent-line), transparent);
+}
+
+.story__step {
+  position: relative;
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+
+.story__year {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--accent-soft);
+  background: var(--espresso-800);
+  border: 1px solid var(--accent-line);
+  transition: background-color var(--t) ease, color var(--t) ease;
+}
+
+.story__step:hover .story__year {
+  color: var(--espresso-900);
+  background: var(--accent);
+}
+
+.story__step h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cream-100);
+}
+
+.story__step p {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+@keyframes story-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .story__grid {
+    grid-template-columns: 1fr;
+  }
+  .story__media {
+    max-width: 500px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .story__stamp {
+    width: 100px;
+    height: 100px;
+  }
+  .story__stamp text {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+  .story__stamp strong {
+    font-size: 1.25rem;
+  }
+}

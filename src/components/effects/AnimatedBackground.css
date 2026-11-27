@@ -1,0 +1,270 @@
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--espresso-800);
+}
+
+.ambient__gradient {
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(55% 45% at 15% 20%, rgba(91, 54, 34, 0.6), transparent 70%),
+    radial-gradient(45% 40% at 85% 75%, rgba(58, 35, 22, 0.75), transparent 70%),
+    linear-gradient(155deg, #1a0f09 0%, #26160d 45%, #140b06 100%);
+  animation: amb-shift 30s var(--ease-in-out) infinite alternate;
+}
+
+.ambient__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+.ambient__blob--a {
+  width: 48vmax;
+  height: 48vmax;
+  top: -14vmax;
+  right: -12vmax;
+  background: radial-gradient(circle, rgba(211, 143, 82, 0.34), transparent 65%);
+  animation: amb-a 34s var(--ease-in-out) infinite alternate;
+}
+
+.ambient__blob--b {
+  width: 40vmax;
+  height: 40vmax;
+  bottom: -16vmax;
+  left: -12vmax;
+  background: radial-gradient(circle, rgba(184, 114, 59, 0.26), transparent 65%);
+  animation: amb-b 40s var(--ease-in-out) infinite alternate;
+}
+
+.ambient__blob--c {
+  width: 26vmax;
+  height: 26vmax;
+  top: 42%;
+  left: 38%;
+  background: radial-gradient(circle, rgba(240, 191, 134, 0.12), transparent 65%);
+  animation: amb-c 46s var(--ease-in-out) infinite alternate;
+}
+
+/* Feixes de luz, como sol entrando pela janela */
+.ambient__beam {
+  position: absolute;
+  top: -30%;
+  height: 170%;
+  background: linear-gradient(90deg, transparent, rgba(255, 214, 160, 0.06) 45%, rgba(255, 214, 160, 0.1) 50%, transparent);
+  transform-origin: top center;
+}
+
+.ambient__beam--1 {
+  left: 12%;
+  width: 30%;
+  animation: amb-beam 16s ease-in-out infinite alternate;
+}
+
+.ambient__beam--2 {
+  left: 48%;
+  width: 18%;
+  opacity: 0.7;
+  animation: amb-beam 22s ease-in-out -8s infinite alternate;
+}
+
+.ambient__rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: amb-rings 90s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+.ambient__rings circle {
+  fill: none;
+  stroke: rgba(217, 149, 90, 0.12);
+  stroke-width: 1;
+}
+
+.ambient__layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Partículas de luz subindo */
+.ambient__particle {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 220, 170, 0.95), rgba(217, 149, 90, 0) 70%);
+  opacity: 0;
+  animation: amb-rise var(--dur) linear var(--delay) infinite;
+}
+
+/* Grãos flutuando */
+.ambient__float {
+  position: absolute;
+  animation: amb-float var(--dur) ease-in-out var(--delay) infinite alternate;
+  transform: rotate(var(--rot));
+}
+
+/* Grãos caindo lentamente */
+.ambient__fall {
+  position: absolute;
+  top: -60px;
+  opacity: 0.5;
+  animation: amb-fall var(--dur) linear var(--delay) infinite;
+}
+
+.ambient__sparkle {
+  position: absolute;
+  fill: var(--accent-soft);
+  opacity: 0;
+  animation: amb-twinkle var(--dur) ease-in-out var(--delay) infinite;
+}
+
+.ambient__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.ambient__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(8, 4, 2, 0.62) 100%);
+}
+
+@keyframes amb-shift {
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+  }
+}
+
+@keyframes amb-a {
+  to {
+    transform: translate3d(-9vmax, 11vmax, 0) scale(1.12);
+  }
+}
+
+@keyframes amb-b {
+  to {
+    transform: translate3d(11vmax, -7vmax, 0) scale(1.15);
+  }
+}
+
+@keyframes amb-c {
+  to {
+    transform: translate3d(-14vmax, -9vmax, 0) scale(0.88);
+  }
+}
+
+@keyframes amb-beam {
+  from {
+    opacity: 0.4;
+    transform: rotate(20deg) translateX(-6%);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(14deg) translateX(8%);
+  }
+}
+
+@keyframes amb-rings {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes amb-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  10% {
+    opacity: var(--o);
+  }
+  85% {
+    opacity: calc(var(--o) * 0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), -105vh, 0);
+  }
+}
+
+@keyframes amb-float {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot));
+  }
+  50% {
+    transform: translate3d(14px, -22px, 0) rotate(calc(var(--rot) + 18deg));
+  }
+  100% {
+    transform: translate3d(-10px, 12px, 0) rotate(calc(var(--rot) - 12deg));
+  }
+}
+
+@keyframes amb-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(var(--sway), 55vh, 0) rotate(calc(var(--spin) / 2));
+  }
+  92% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+@keyframes amb-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* Menos elementos em telas pequenas */
+@media (max-width: 700px) {
+  .ambient__blob {
+    filter: blur(45px);
+  }
+  .ambient__blob--c,
+  .ambient__beam--2 {
+    display: none;
+  }
+  .ambient__particle:nth-of-type(n + 16),
+  .ambient__float:nth-of-type(n + 41),
+  .ambient__fall:nth-of-type(n + 50) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient * {
+    animation: none !important;
+  }
+  .ambient__particle {
+    display: none;
+  }
+  .ambient__fall {
+    display: none;
+  }
+}

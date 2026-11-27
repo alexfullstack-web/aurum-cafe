@@ -1,0 +1,44 @@
+.wave {
+  position: relative;
+  z-index: 1;
+  height: clamp(48px, 7vw, 96px);
+  margin-bottom: -1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wave--bottom {
+  transform: scaleY(-1);
+  margin-top: -1px;
+  margin-bottom: 0;
+}
+
+.wave__layer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  fill: var(--wave-color);
+}
+
+.wave__layer--back {
+  opacity: 0.45;
+  animation: wave-slide 26s linear infinite;
+}
+
+.wave__layer--front {
+  animation: wave-slide 18s linear infinite reverse;
+}
+
+@keyframes wave-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave__layer {
+    animation: none !important;
+  }
+}

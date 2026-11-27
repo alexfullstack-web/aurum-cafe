@@ -1,0 +1,323 @@
+.cup-scene {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  max-width: 480px;
+}
+
+.cup-scene > svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cup-scene__halo {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 110%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 191, 134, 0.3), rgba(184, 114, 59, 0.12) 42%, transparent 68%);
+  animation: cs-halo 6s ease-in-out infinite alternate;
+}
+
+.cup-scene__brand {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  fill: #b98a5e;
+  opacity: 0.75;
+}
+
+/* ---------- Chaleira ---------- */
+.cup-scene__kettle {
+  transform-box: view-box;
+  transform-origin: 338px 92px;
+  transform: translate(26px, -22px) rotate(16deg);
+  transition: transform 0.75s var(--ease-in-out);
+}
+
+.phase-tilt .cup-scene__kettle,
+.phase-pour .cup-scene__kettle {
+  transform: rotate(0deg);
+}
+
+/* ---------- Fio de café ---------- */
+.cup-scene__stream-clip {
+  transform-box: fill-box;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.phase-pour .cup-scene__stream-clip {
+  transform: scaleY(1);
+  transition: transform 0.38s ease-in;
+}
+
+/* No fim, a "cauda" do fio cai até a xícara */
+.phase-settle .cup-scene__stream-clip {
+  transform: translateY(100%);
+  transition: transform 0.45s ease-in;
+}
+
+.cup-scene__flow {
+  stroke-dasharray: 10 22;
+  opacity: 0.7;
+  animation: cs-flow 0.45s linear infinite;
+}
+
+/* ---------- Nível do café ---------- */
+.cup-scene__liquid {
+  transform-box: view-box;
+  transform-origin: 220px 304px;
+  transform: translateY(34px) scale(0.8);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.phase-pour .cup-scene__liquid,
+.phase-settle .cup-scene__liquid,
+.phase-idle .cup-scene__liquid {
+  transform: none;
+}
+
+.phase-pour .cup-scene__liquid {
+  transition: transform 3.8s cubic-bezier(0.3, 0.1, 0.35, 1);
+}
+
+.phase-drain .cup-scene__liquid {
+  transition: transform 0.9s var(--ease-in-out);
+}
+
+/* Superfície que balança devagar (mais agitada durante o despejo) */
+.cup-scene__surface {
+  transform-box: view-box;
+  transform-origin: 220px 304px;
+  animation: cs-wobble 3.6s ease-in-out infinite alternate;
+}
+
+.phase-pour .cup-scene__surface {
+  animation-duration: 0.7s;
+}
+
+.cup-scene__crema {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cs-crema 16s linear infinite;
+}
+
+.cup-scene__shine {
+  animation: cs-shine 7s ease-in-out infinite;
+}
+
+.cup-scene__bubble {
+  animation: cs-bubble 3.2s ease-in-out infinite;
+}
+
+/* ---------- Ondulações ---------- */
+.cup-scene__ripple {
+  transform-box: view-box;
+  transform-origin: 212px 305px;
+  opacity: 0;
+  animation: cs-ripple 4.5s ease-out infinite;
+}
+
+.cup-scene__ripple:nth-child(2) {
+  animation-delay: 1.5s;
+}
+
+.cup-scene__ripple:nth-child(3) {
+  animation-delay: 3s;
+}
+
+.phase-pour .cup-scene__ripple {
+  animation-duration: 1.1s;
+}
+
+.phase-pour .cup-scene__ripple:nth-child(2) {
+  animation-delay: 0.37s;
+}
+
+.phase-pour .cup-scene__ripple:nth-child(3) {
+  animation-delay: 0.74s;
+}
+
+.phase-empty .cup-scene__ripple,
+.phase-tilt .cup-scene__ripple,
+.phase-drain .cup-scene__ripple {
+  animation: none;
+}
+
+/* ---------- Gotas ---------- */
+.cup-scene__drop {
+  opacity: 0;
+}
+
+.phase-pour .cup-scene__drop {
+  animation: cs-drop 0.75s ease-out infinite;
+}
+
+/* ---------- Vapor ---------- */
+.cup-scene__steam {
+  opacity: 0.15;
+  transition: opacity 1.6s ease;
+}
+
+.phase-settle .cup-scene__steam,
+.phase-idle .cup-scene__steam {
+  opacity: 1;
+}
+
+.phase-pour .cup-scene__steam {
+  opacity: 0.55;
+}
+
+/* ---------- Botão ---------- */
+.cup-scene__controls {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 0.4rem;
+}
+
+.cup-scene__replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--cream-200);
+  border: 1px solid var(--accent-line);
+  background: rgba(26, 15, 9, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: color var(--t-fast) ease, border-color var(--t-fast) ease, background-color var(--t-fast) ease;
+}
+
+.cup-scene__replay:hover:not(:disabled) {
+  color: var(--espresso-900);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.cup-scene__replay:hover:not(:disabled) svg {
+  transform: rotate(-180deg);
+}
+
+.cup-scene__replay svg {
+  transition: transform 0.6s var(--ease-out);
+}
+
+.cup-scene__replay:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes cs-halo {
+  from {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@keyframes cs-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes cs-wobble {
+  0% {
+    transform: scale(1, 1) translateX(0);
+  }
+  50% {
+    transform: scale(1.004, 0.95) translateX(1.2px);
+  }
+  100% {
+    transform: scale(0.998, 1.03) translateX(-1.2px);
+  }
+}
+
+@keyframes cs-crema {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cs-shine {
+  0%,
+  15% {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    transform: translateX(190px);
+    opacity: 0;
+  }
+}
+
+@keyframes cs-bubble {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes cs-ripple {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(5.5, 4.8);
+  }
+}
+
+@keyframes cs-drop {
+  0% {
+    opacity: 0.9;
+    transform: translate(0, 0);
+  }
+  55% {
+    opacity: 0.8;
+    transform: translate(calc(var(--dx) * 0.7), var(--dy));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), 4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cup-scene *,
+  .cup-scene__halo {
+    animation: none !important;
+    transition: none !important;
+  }
+  .cup-scene__steam {
+    opacity: 1;
+  }
+  .cup-scene__replay {
+    display: none;
+  }
+}

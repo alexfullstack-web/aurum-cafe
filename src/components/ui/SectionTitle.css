@@ -1,0 +1,47 @@
+.section-title {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 680px;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.section-title--center {
+  margin-inline: auto;
+  text-align: center;
+  align-items: center;
+}
+
+.section-title__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-title__eyebrow::before,
+.section-title--center .section-title__eyebrow::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.section-title__title {
+  font-size: var(--fs-h2);
+  color: var(--cream-100);
+}
+
+.section-title__title em {
+  color: var(--accent-soft);
+}
+
+.section-title__text {
+  color: var(--text-muted);
+  max-width: 560px;
+}

@@ -1,0 +1,153 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 60% at 50% 45%, rgba(90, 58, 38, 0.55), transparent 70%),
+    var(--espresso-900);
+  transition: opacity 0.75s var(--ease-out), visibility 0.75s;
+}
+
+.loader--leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader--leaving .loader__inner {
+  transform: translateY(-16px) scale(0.98);
+}
+
+.loader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.75s var(--ease-out);
+  animation: loader-in 0.9s var(--ease-out) both;
+}
+
+.loader__cup {
+  width: 150px;
+  height: 150px;
+  overflow: visible;
+}
+
+/* Xícara enchendo: o líquido sobe com uma ondinha na superfície */
+.loader__fill {
+  transform: translateY(166px);
+  animation: loader-fill 2s var(--ease-in-out) 0.3s forwards;
+}
+
+/* Fio de café caindo enquanto a xícara enche */
+.loader__drip {
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  animation: loader-drip 2.3s ease-in-out 0.1s forwards;
+}
+
+@keyframes loader-drip {
+  0% {
+    stroke-dashoffset: 150;
+  }
+  18%,
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -150;
+    opacity: 0;
+  }
+}
+
+.loader__wave {
+  animation: loader-wave 1.4s linear infinite;
+}
+
+.loader__steam {
+  opacity: 0;
+  animation: loader-fade 0.8s ease 1.8s forwards;
+}
+
+.loader__progress {
+  width: min(240px, 60vw);
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(244, 235, 220, 0.12);
+  overflow: hidden;
+}
+
+.loader__bar {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--caramel-400), var(--accent-soft));
+  transform-origin: left;
+  transition: transform 0.25s linear;
+}
+
+.loader__text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--cream-200);
+  letter-spacing: 0.02em;
+}
+
+.loader__dots {
+  display: inline-block;
+  animation: loader-dots 1.4s steps(4, end) infinite;
+  overflow: hidden;
+  vertical-align: bottom;
+  width: 1.1em;
+  text-align: left;
+}
+
+@keyframes loader-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes loader-fill {
+  to {
+    transform: translateY(100px);
+  }
+}
+
+@keyframes loader-wave {
+  to {
+    transform: translateX(-70px);
+  }
+}
+
+@keyframes loader-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loader-dots {
+  from {
+    width: 0;
+  }
+  to {
+    width: 1.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader__fill {
+    transform: translateY(100px);
+  }
+  .loader__steam {
+    opacity: 1;
+  }
+  .loader__drip {
+    display: none;
+  }
+}

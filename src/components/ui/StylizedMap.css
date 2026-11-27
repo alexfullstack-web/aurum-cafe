@@ -1,0 +1,51 @@
+.smap {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+}
+
+.smap__route {
+  animation: smap-route 1.6s linear infinite;
+}
+
+.smap__pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smap-pulse 2.4s ease-out infinite;
+}
+
+.smap__pulse--2 {
+  animation-delay: 1.2s;
+}
+
+.smap__drop {
+  animation: smap-bounce 2.4s ease-in-out infinite;
+}
+
+@keyframes smap-route {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes smap-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes smap-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}

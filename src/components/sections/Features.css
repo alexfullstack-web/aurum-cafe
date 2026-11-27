@@ -1,0 +1,137 @@
+.features__layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.features__intro {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+}
+
+.features__intro .section-title {
+  margin-bottom: 2rem;
+}
+
+.features__photo {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-card);
+}
+
+.features__photo .smart-image {
+  width: 100%;
+  height: 100%;
+}
+
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.feature {
+  position: relative;
+  padding: 1.8rem 1.6rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(217, 149, 90, 0.14);
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(217, 149, 90, 0.08), transparent 60%),
+    rgba(26, 15, 9, 0.6);
+  overflow: hidden;
+  transition: transform var(--t) var(--ease-out), border-color var(--t) ease, box-shadow var(--t) ease;
+}
+
+/* Brilho que segue a borda superior ao passar o mouse */
+.feature::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: scaleX(0);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.feature:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-card);
+}
+
+.feature:hover::before {
+  transform: scaleX(1);
+}
+
+.feature__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  color: var(--accent-soft);
+  background: rgba(217, 149, 90, 0.1);
+  border: 1px solid var(--accent-line);
+  transition: transform var(--t) var(--ease-out), background-color var(--t) ease, color var(--t) ease;
+}
+
+.feature:hover .feature__icon {
+  color: var(--espresso-900);
+  background: var(--accent);
+  transform: rotate(-8deg);
+}
+
+.feature:hover .feature__icon svg {
+  animation: icon-bounce 0.8s var(--ease-out);
+}
+
+.feature h3 {
+  margin-top: 1.3rem;
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  color: var(--cream-100);
+}
+
+.feature p {
+  margin-top: 0.45rem;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+@keyframes icon-bounce {
+  0% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px) rotate(-8deg);
+  }
+  70% {
+    transform: translateY(1px) rotate(4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .features__layout {
+    grid-template-columns: 1fr;
+  }
+  .features__intro {
+    position: static;
+  }
+  .features__photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 560px) {
+  .features__grid {
+    grid-template-columns: 1fr;
+  }
+}

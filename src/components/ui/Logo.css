@@ -1,0 +1,114 @@
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: var(--cream-100);
+}
+
+.logo__word {
+  display: inline-flex;
+  align-items: flex-end;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.62rem;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em; /* compensa o letter-spacing para centralizar */
+}
+
+.logo__o {
+  position: relative;
+  color: var(--accent);
+}
+
+.logo__steam {
+  position: absolute;
+  left: 50%;
+  bottom: 88%;
+  width: 0.62em;
+  height: 0.78em;
+  transform: translateX(-62%);
+  overflow: visible;
+}
+
+.logo__steam path {
+  fill: none;
+  stroke: var(--accent-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.85;
+  stroke-dasharray: 40;
+  animation: logo-steam 3.4s ease-in-out infinite;
+}
+
+.logo__steam path:nth-child(2) {
+  animation-delay: 1.1s;
+  opacity: 0.6;
+}
+
+.logo__sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.32rem;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.62em;
+  padding-left: 0.62em;
+  color: var(--accent-soft);
+}
+
+.logo__sub i {
+  display: block;
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.logo__tagline {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: var(--cream-200);
+}
+
+.logo--lg .logo__word {
+  font-size: 3.2rem;
+}
+
+.logo--lg .logo__sub {
+  font-size: 0.82rem;
+  margin-top: 0.6rem;
+}
+
+.logo--lg .logo__sub i {
+  width: 28px;
+}
+
+@keyframes logo-steam {
+  0% {
+    stroke-dashoffset: 40;
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: -40;
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo__steam path {
+    animation: none !important;
+    stroke-dasharray: none;
+    opacity: 0.7;
+  }
+}

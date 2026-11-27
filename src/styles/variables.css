@@ -1,0 +1,61 @@
+/* =====================================================
+   AROMA COFFEE — identidade visual
+   Torra escura + caramelo + creme de leite.
+   ===================================================== */
+:root {
+  /* Torra (fundos escuros) */
+  --espresso-900: #110905;
+  --espresso-800: #1a0f09;
+  --espresso-700: #26170e;
+  --chocolate-600: #3a2316;
+  --chocolate-500: #5a3622;
+
+  /* Caramelo (cor de destaque da marca) */
+  --caramel-400: #b8723b;
+  --caramel-300: #d38f52;
+  --accent: #d9955a;
+  --accent-soft: #f0bf86;
+  --accent-line: rgba(217, 149, 90, 0.34);
+
+  /* Creme (textos e seções claras) */
+  --cream-200: #ead7bd;
+  --cream-100: #f6ecdf;
+  --warm-white: #fffaf3;
+  --paper: #f4e9da;
+  --paper-2: #ead9c2;
+
+  --text: var(--cream-100);
+  --text-muted: rgba(246, 236, 223, 0.66);
+  --ink: #2a170d;
+  --ink-muted: #6e5443;
+
+  /* Tipografia */
+  --font-display: 'Fraunces', 'Times New Roman', Georgia, serif;
+  --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-hero: clamp(3rem, 7.4vw, 6.6rem);
+  --fs-h2: clamp(2.1rem, 4.4vw, 3.5rem);
+  --fs-h3: clamp(1.3rem, 2vw, 1.6rem);
+  --fs-body: clamp(1rem, 1.1vw, 1.08rem);
+  --fs-eyebrow: 0.78rem;
+
+  /* Layout */
+  --container: 1220px;
+  --gutter: clamp(1.15rem, 4vw, 2.5rem);
+  --section-y: clamp(5rem, 10vw, 8.5rem);
+  --header-h: 78px;
+
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+
+  --shadow-soft: 0 18px 50px -24px rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 30px 60px -30px rgba(0, 0, 0, 0.75);
+  --glow-accent: 0 0 0 1px var(--accent-line), 0 18px 40px -18px rgba(217, 149, 90, 0.45);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 0.25s;
+  --t: 0.5s;
+  --t-slow: 0.9s;
+}

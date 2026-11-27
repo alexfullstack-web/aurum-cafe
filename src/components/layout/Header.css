@@ -1,0 +1,221 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--header-h);
+}
+
+/* O vidro fosco fica num pseudo-elemento: backdrop-filter no próprio header
+   criaria um novo contexto para o menu mobile (position: fixed) */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 11, 7, 0.8);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 var(--accent-line);
+  opacity: 0;
+  transition: opacity var(--t) ease;
+}
+
+.header--scrolled::before {
+  opacity: 1;
+}
+
+.header__inner {
+  position: relative;
+}
+
+.header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.header__brand {
+  position: relative;
+  z-index: 3;
+}
+
+.header__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2.1rem);
+}
+
+.header__link {
+  position: relative;
+  display: inline-block;
+  padding: 0.4rem 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  transition: color var(--t-fast) ease;
+}
+
+.header__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--t) var(--ease-out);
+}
+
+.header__link:hover,
+.header__link.is-active {
+  color: var(--cream-100);
+}
+
+.header__link:hover::after,
+.header__link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.header__actions {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.header__cart,
+.header__toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  color: var(--cream-100);
+  background: rgba(244, 235, 220, 0.04);
+  transition: border-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
+}
+
+.header__cart:hover,
+.header__toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.header__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--espresso-900);
+  background: var(--accent);
+  animation: badge-pop 0.45s var(--ease-out);
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+}
+
+.header__toggle,
+.header__backdrop {
+  display: none;
+}
+
+/* ===== Tablet e celular: menu em painel lateral ===== */
+@media (max-width: 1180px) {
+  .header__toggle {
+    display: grid;
+  }
+
+  .header__nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    width: min(360px, 86vw);
+    height: 100dvh;
+    padding: calc(var(--header-h) + 2rem) 2rem 2rem;
+    background: linear-gradient(180deg, var(--espresso-700), var(--espresso-900));
+    border-left: 1px solid var(--accent-line);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.55s var(--ease-out), visibility 0.55s;
+  }
+
+  .header--open .header__nav {
+    transform: none;
+    visibility: visible;
+  }
+
+  .header__links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .header__links li {
+    opacity: 0;
+    transform: translateX(24px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+    transition-delay: calc(var(--i) * 60ms + 120ms);
+  }
+
+  .header--open .header__links li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .header__link {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0;
+    padding: 0.35rem 0;
+  }
+
+  .header__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: rgba(10, 6, 3, 0.6);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--t) ease, visibility var(--t);
+  }
+
+  .header--open .header__backdrop {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .header--open::before {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .header .logo__word {
+    font-size: 1.4rem;
+  }
+}
